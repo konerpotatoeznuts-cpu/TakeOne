@@ -1,0 +1,60 @@
+name: TakeOne
+version: '${version}'
+main: dev.takeone.TakeOne
+api-version: '26.2'
+description: Tools for filming scripted SMP videos — roles, crews, freeze, recording, cues, marks and scenes.
+authors: [TakeOne]
+softdepend: [packetevents, floodgate, Geyser-Spigot]
+
+commands:
+  role:
+    description: Set protagonist / background roles.
+    usage: /role <protagonist|bg> <add|remove> <player>
+  crew:
+    description: Manage crews (teams with coloured glow).
+    usage: /crew help
+    aliases: [crews]
+  freeze:
+    description: Freeze players so they can't move.
+    usage: /freeze <all|bg|crew|player>
+  unfreeze:
+    description: Unfreeze players.
+    usage: /unfreeze <all|bg|crew|player>
+  recording:
+    description: Start/stop a take.
+    usage: /recording <start|stop|mark|log|status>
+    aliases: [rec]
+  cue:
+    description: Send a private cue to actors.
+    usage: /cue <target> <message>
+  mark:
+    description: Save actor positions.
+    usage: /mark help
+    aliases: [marks]
+  places:
+    description: Teleport actors to their marks.
+    usage: /places [target]
+  scene:
+    description: Build and play timeline scenes.
+    usage: /scene help
+    aliases: [scenes]
+  kit:
+    description: Save, give and restore kits / inventories for retakes.
+    usage: /kit help
+    aliases: [kits]
+  retake:
+    description: Rewind the world and/or inventories to the start of the take.
+    usage: /retake <world|inventory|all> [#]
+  takeone:
+    description: Plugin info and reload.
+    usage: /takeone [reload]
+
+permissions:
+  takeone.director:
+    description: Use all TakeOne filming commands.
+    default: op
+  takeone.admin:
+    description: Reload TakeOne.
+    default: op
+    children:
+      takeone.director: true

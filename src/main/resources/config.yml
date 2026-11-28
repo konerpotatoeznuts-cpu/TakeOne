@@ -1,1 +1,105 @@
+# ─────────────────────────────────────────────
+#  TakeOne — scripted video tools
+# ─────────────────────────────────────────────
 
+# Protagonists can run every director command (/freeze, /recording, /cue, /scene ...)
+protagonists-are-directors: true
+
+crews:
+  # Show "[CrewName] " before names in tab list / nametags (never shown to protagonists)
+  nametag-prefix: true
+
+bedrock:
+  # Bedrock players can't see the glow outline, so they get coloured particles instead
+  particles: true
+  particle-interval-ticks: 10
+  particle-range: 48
+
+freeze:
+  bossbar-text: "<aqua><bold>❄ FROZEN</bold></aqua> <gray>— hold still, don't move</gray>"
+  sound: "minecraft:block.glass.place"
+unfreeze:
+  sound: "minecraft:block.note_block.pling"
+
+recording:
+  # Seconds of 3-2-1 countdown before ACTION! (override with /recording start <seconds>)
+  countdown: 3
+  action-text: "<red><bold>ACTION!"
+  # <take> and <time> are replaced automatically
+  bossbar-text: "<red><bold>● RECORDING</bold></red> <gray>| Take <white><take></white> | <white><time></white>"
+  # true = hide player chat from the protagonist while recording (off: they always see chat)
+  hide-chat-from-protagonist: false
+
+cue:
+  format: "<yellow>🎬 <text>"
+  show-title: true
+  sound: "minecraft:block.note_block.chime"
+
+scenes:
+  dialogue-in-chat: true
+  dialogue-as-subtitle: true
+  dialogue-chat-format: "<gold><speaker></gold><dark_gray>:</dark_gray> <white><text>"
+  dialogue-subtitle-format: "<yellow><speaker>:</yellow> <white><text>"
+
+protagonist:
+  # Protagonists see chat, joins, leaves and deaths as normal, but command "it worked" messages
+  # (TakeOne + vanilla) are hidden so they don't end up in the recording. Errors still show.
+  # Vanilla hiding needs PacketEvents.
+  quiet-commands: true
+  # Soft sound instead of a success message ("" = silent)
+  success-sound: "minecraft:ui.button.click"
+  success-sound-volume: 0.25
+  # Also hide other ops' grey "[Alex: Teleported ...]" command broadcasts
+  hide-admin-broadcasts: true
+  # Vanilla commands whose output is an ANSWER, not a confirmation — always shown
+  always-show:
+    - commands.list
+    - commands.help
+    - commands.seed
+    - commands.data.entity.query
+    - commands.data.block.query
+    - commands.data.storage.query
+    - commands.time.query
+    - commands.locate
+    - commands.whitelist.list
+    - commands.banlist
+    - commands.gamerule.query
+    - commands.attribute.value.get
+    - commands.attribute.base_value.get
+    - commands.scoreboard.players.get
+    - commands.scoreboard.objectives.list
+    - commands.team.list
+    - commands.experience.query
+    - commands.difficulty.query
+    - commands.worldborder.get
+    - commands.forceload.list
+    - commands.forceload.query
+    - commands.datapack.list
+    - commands.bossbar.list
+    - commands.bossbar.get
+    - commands.tag.list
+    - commands.random
+
+kits:
+  # Snapshot everyone's inventory when /recording start runs, so /kit retake restores it
+  snapshot-on-record: true
+  # Giving a kit (not a retake) also refills health and hunger
+  heal-on-give: true
+
+world-rewind:
+  # /retake world: put blocks + entities near the actors back to the start of the take
+  enabled: true
+  # Only changes within this many blocks of an actor (anyone with a role or crew) are tracked
+  radius: 100
+  # Also restore mobs/items/armor stands/minecarts and remove ones that appeared
+  rewind-entities: true
+  # How many takes back you can rewind
+  history: 3
+  # Safety limits
+  max-blocks: 250000
+  max-entities: 2000
+  # Blocks restored per tick (higher = faster, but laggier)
+  blocks-per-tick: 3000
+
+messages:
+  prefix: "<dark_gray>[<red>●</red> <white>TakeOne</white>]</dark_gray> "
